@@ -8,9 +8,9 @@ main{display:grid;grid-template-columns:1.25fr .75fr;gap:8px;padding:8px;max-wid
 .stage[data-sc="praia"]{background:linear-gradient(#0a1a2a,#050a12)}
 .moon{position:absolute;right:14px;top:10px;font-size:26px}.stars{position:absolute;inset:0;opacity:.6;background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 1px),radial-gradient(circle at 70% 10%,#fff 1px,transparent 1px)}
 .fog{position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(transparent,rgba(255,255,255,.12));pointer-events:none}
-#pet{position:absolute;left:42%;bottom:18px;width:160px;text-align:center;cursor:pointer;transition:left .3s ease, bottom .3s ease;z-index:5}
-.nox-img-wrap{width:160px;height:170px;overflow:hidden;border-radius:16px;background:transparent;animation:bob 1.6s ease-in-out infinite}
-.nox-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transform:scale(1.35);filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+#pet{position:absolute;left:42%;bottom:18px;width:170px;text-align:center;cursor:pointer;z-index:5}
+.nox-shape{width:170px;height:170px;animation:bob 1.6s ease-in-out infinite;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+.nox-shape svg{width:100%;height:100%}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 .shadow{width:90px;height:10px;background:rgba(0,0,0,.55);border-radius:50%;margin:4px auto}
 #msg{position:absolute;left:50%;bottom:215px;transform:translateX(-50%);background:#1a0a0f;padding:6px 12px;border-radius:99px;border:1px solid #5a1a2a;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;z-index:10}
@@ -20,5 +20,5 @@ button{background:#241016;color:#fff;border:1px solid #5a1a2a;padding:7px 9px;bo
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mini{display:flex;justify-content:space-between;color:#ccc;font-size:12px;margin-top:4px;gap:8px}
 .right{background:#170a10;border:1px solid #3a1020;border-radius:12px;padding:8px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.panel{height:180px;overflow:auto;margin-top:6px;background:#0f0509;padding:8px;border-radius:10px}.hidden{display:none}
 .shop-item{display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #222;gap:8px}.row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}input,select{background:#0f0509;color:#fff;border:1px solid #3a1020;padding:6px;border-radius:8px}
-.boo{position:absolute;left:16px;bottom:38px;font-size:28px;animation:bob 2s infinite;z-index:4}
+.boo{position:absolute;left:58%;bottom:118px;font-size:34px;animation:bob 2s infinite;z-index:6;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}.boo::before{content:"BOO";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:8px;font-weight:700;padding:2px 5px;border-radius:99px;border:1px solid #333}
 @media(max-width:760px){main{grid-template-columns:1fr}.stage{height:250px}}
