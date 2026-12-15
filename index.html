@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Creature — Nox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo">😈 <b>Little Creature</b> <span>— Nox</span></div>
+  <div class="top-right"><span id="clock">--:--</span><span id="period">Noite</span><span class="souls">💀 <b id="souls">0</b> Almas</span></div>
+</header>
 
+<main>
+  <section class="left">
+    <div class="stage" id="stage">
+      <div class="stars"></div><div class="moon">🌕</div><div class="fog"></div>
+      <div id="weatherFx"></div>
+      <div class="boo" id="boo">👻</div>
+      <div id="pet" title="Clique para carinho">
+        <div class="nox" id="nox">
+          <div class="horns">😈</div>
+          <div class="head">
+            <div class="star">⭐</div>
+            <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+            <div class="mouth"></div>
+            <div class="hat hidden-item" id="hatEl">🎩</div>
+            <div class="crown hidden-item" id="crownEl">👑</div>
+            <div class="glasses hidden-item" id="glassesEl">🕶️</div>
+          </div>
+          <div class="body"><div class="wing l">🦇</div><div class="wing r">🦇</div><div class="tail">〰️</div></div>
+        </div>
+        <div class="shadow"></div>
+      </div>
+      <div id="msg">Oi! Eu sou o Nox ✨</div>
+      <div class="scenario-bar">
+        <button data-sc="quarto" class="active">🛏️ Quarto</button>
+        <button data-sc="castelo">🏰 Castelo</button>
+        <button data-sc="floresta">🌲 Floresta</button>
+        <button data-sc="cemiterio">🪦 Cemitério</button>
+        <button data-sc="biblioteca">📚 Biblioteca</button>
+        <button data-sc="praia">🌊 Praia</button>
+      </div>
+      <div class="weather-bar">
+        <button data-w="sol">☀️ Sol</button><button data-w="chuva">🌧️ Chuva</button><button data-w="neve">❄️ Neve</button><button data-w="nevoa">🌫️ Névoa</button>
+        <button id="dayNightBtn">🌙 Dia / Noite</button>
+      </div>
+    </div>
+
+    <div class="status-line">
+      <span>Fome <b id="hungerTxt">80</b><i class="bar"><em id="hungerBar"></em></i></span>
+      <span>Energia <b id="energyTxt">80</b><i class="bar"><em id="energyBar"></em></i></span>
+      <span>Felicidade <b id="happyTxt">80</b><i class="bar"><em id="happyBar"></em></i></span>
+      <span>XP <b id="xpTxt">0</b> • Nvl <b id="lvlTxt">1</b></span>
+    </div>
+
+    <div class="actions">
+      <button onclick="act('feed')">🍖 Alimentar</button>
+      <button onclick="act('play')">🎮 Brincar</button>
+      <button onclick="act('sleep')">💤 Dormir</button>
+      <button onclick="act('pet')">❤️ Carinho</button>
+      <button onclick="act('scare')">😱 Assustar</button>
+      <button onclick="act('sing')">🎵 Cantar</button>
+      <button onclick="act('bath')">🛁 Banho</button>
+      <button onclick="startGame()">💀 Minigame</button>
+      <button onclick="toggleSound()">🔊 Som</button>
+    </div>
+    <div class="mini"><span id="gameInfo">Minigame: mova o mouse / setas para pegar as almas 💀</span><span id="combo"></span></div>
+  </section>
+
+  <aside class="right">
+    <div class="tabs">
+      <button class="tab active" data-tab="shop">🛒 Loja</button>
+      <button class="tab" data-tab="ach">🏆 Conquistas</button>
+      <button class="tab" data-tab="stats">📊 Stats</button>
+      <button class="tab" data-tab="diary">📖 Diário</button>
+    </div>
+    <div class="panel" id="panel-shop"></div>
+    <div class="panel hidden" id="panel-ach"></div>
+    <div class="panel hidden" id="panel-stats"></div>
+    <div class="panel hidden" id="panel-diary"></div>
+    <div class="row">
+      <label>Nome: <input id="nameInput" value="Nox" maxlength="12"></label>
+      <label>Personalidade:
+        <select id="persona"><option>Curioso</option><option>Bravo</option><option>Tímido</option><option>Brincalhão</option></select>
+      </label>
+      <button onclick="resetAll()">↺ Reset</button>
+    </div>
+  </aside>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
