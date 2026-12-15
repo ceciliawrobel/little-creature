@@ -1,94 +1,43 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Little Creature — Nox</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Little Creature — Nox</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<header class="top">
-  <div class="logo">😈 <b>Little Creature</b> <span>— Nox</span></div>
-  <div class="top-right"><span id="clock">--:--</span><span id="period">Noite</span><span class="souls">💀 <b id="souls">0</b> Almas</span></div>
-</header>
-
+<header class="top"><div><h1>🌙 Little Creature</h1><p>Cuide do <b>Nox</b>, sua criaturinha gótica e fofa.</p></div>
+<div class="top-actions"><span id="dayLabel">Dia 1</span><span id="weatherLabel">🌙 Noite estrelada</span><button id="soundBtn" type="button">🔊 Som: on</button></div></header>
 <main>
-  <section class="left">
-    <div class="stage" id="stage">
-      <div class="stars"></div><div class="moon">🌕</div><div class="fog"></div>
-      <div id="weatherFx"></div>
-      <div class="boo" id="boo">👻</div>
-      <div id="pet" title="Clique para carinho">
-        <div class="nox" id="nox">
-          <div class="horns">〰️</div>
-          <div class="head">
-            <div class="star">⭐</div>
-            <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
-            <div class="mouth"></div>
-            <div class="hat" id="hatEl"></div>
-            <div class="crown" id="crownEl">👑</div>
-            <div class="glasses" id="glassesEl">🕶️</div>
-          </div>
-          <div class="body"><div class="wing l">🦇</div><div class="wing r">🦇</div><div class="tail">〰️</div></div>
-        </div>
-        <div class="shadow"></div>
-      </div>
-      <div id="msg">Oi! Eu sou o Nox ✨</div>
-      <div class="scenario-bar">
-        <button data-sc="quarto" class="active">🛏️ Quarto</button>
-        <button data-sc="castelo">🏰 Castelo</button>
-        <button data-sc="floresta">🌲 Floresta</button>
-        <button data-sc="cemiterio">🪦 Cemitério</button>
-        <button data-sc="biblioteca">📚 Biblioteca</button>
-        <button data-sc="praia">🌊 Praia</button>
-      </div>
-      <div class="weather-bar">
-        <button data-w="sol">☀️ Sol</button><button data-w="chuva">🌧️ Chuva</button><button data-w="neve">❄️ Neve</button><button data-w="nevoa">🌫️ Névoa</button>
-        <button id="dayNightBtn">🌙 Dia / Noite</button>
-      </div>
-    </div>
+<section class="panel stats"><h2>Nox <button id="renameBtn" type="button">✏️</button></h2>
+<div class="stat"><span>🍖 Fome</span><div class="bar"><i id="hungerBar"></i></div><b id="hungerVal">80</b></div>
+<div class="stat"><span>⚡ Energia</span><div class="bar"><i id="energyBar"></i></div><b id="energyVal">80</b></div>
+<div class="stat"><span>❤️ Felicidade</span><div class="bar"><i id="happyBar"></i></div><b id="happyVal">80</b></div>
+<div class="stat"><span>✨ XP / Nível</span><div class="bar xp"><i id="xpBar"></i></div><b id="xpVal">Nv 1</b></div>
+<p class="mood">Humor: <b id="moodLabel">Feliz</b> • Personalidade: <b id="personalityLabel">Curioso</b></p>
+<div class="actions">
+<button data-act="feed" type="button">🍎 Alimentar</button><button data-act="play" type="button">🎈 Brincar</button>
+<button data-act="pet" type="button">💖 Carinho</button><button data-act="sleep" type="button">😴 Dormir</button>
+<button data-act="walk" type="button">🚶 Andar</button><button data-act="clean" type="button">🛁 Banho</button></div>
+<p id="message" class="message">Nox está feliz em te ver!</p>
+<div class="coins">🪙 Moedas: <b id="coinsVal">50</b> <button id="earnBtn" type="button">+ Ganhar moeda</button></div></section>
 
-    <div class="status-line">
-      <span>Fome <b id="hungerTxt">80</b><i class="bar"><em id="hungerBar"></em></i></span>
-      <span>Energia <b id="energyTxt">80</b><i class="bar"><em id="energyBar"></em></i></span>
-      <span>Felicidade <b id="happyTxt">80</b><i class="bar"><em id="happyBar"></em></i></span>
-      <span>XP <b id="xpTxt">0</b> • Nvl <b id="lvlTxt">1</b></span>
-    </div>
+<section class="panel stage-panel"><div class="tabs">
+<button class="tab active" data-tab="stage" type="button">Palco</button><button class="tab" data-tab="shop" type="button">🛍️ Loja</button>
+<button class="tab" data-tab="inventory" type="button">🎒 Inventário</button><button class="tab" data-tab="achievements" type="button">🏆 Conquistas</button>
+<button class="tab" data-tab="diary" type="button">📔 Diário</button><button class="tab" data-tab="game" type="button">🎮 Minigame</button></div>
 
-    <div class="actions">
-      <button onclick="act('feed')">🍖 Alimentar</button>
-      <button onclick="act('play')">🎮 Brincar</button>
-      <button onclick="act('sleep')">💤 Dormir</button>
-      <button onclick="act('pet')">❤️ Carinho</button>
-      <button onclick="act('scare')">😱 Assustar</button>
-      <button onclick="act('sing')">🎵 Cantar</button>
-      <button onclick="act('bath')">🛁 Banho</button>
-      <button onclick="startGame()">💀 Minigame</button>
-      <button onclick="toggleSound()">🔊 Som</button>
-    </div>
-    <div class="mini"><span id="gameInfo">Minigame: mova o mouse / setas para pegar as almas 💀</span><span id="combo"></span></div>
-  </section>
+<div id="tab-stage" class="tabpane active"><div id="stage" class="stage night">
+<div class="moon">🌙</div><div class="stars">✦ ⋆ ✧ ⋆ ✦ ⋆ ✧</div><div class="cloud">☁️</div>
+<div id="fx"></div>
+<div id="noxWrap" class="nox-wrap" title="Nox"><div id="nox" class="nox idle" aria-label="Nox"></div><div class="shadow"></div></div>
+<div class="ground"></div></div>
+<div class="scene-row"><label>Cenário: <select id="sceneSel"><option value="night">Noite estrelada</option><option value="forest">Floresta</option><option value="room">Quartinho</option><option value="beach">Praia da lua</option></select></label>
+<label>Clima: <select id="weatherSel"><option value="clear">Limpo</option><option value="rain">Chuva</option><option value="snow">Neve</option></select></label>
+<button id="weatherBtn" type="button">🌦️ Mudar clima</button></div>
+<p class="hint">Clique no Nox para pular • Passe o mouse para carinho • Ele olha para o cursor.</p></div>
 
-  <aside class="right">
-    <div class="tabs">
-      <button class="tab active" data-tab="shop">🛒 Loja</button>
-      <button class="tab" data-tab="ach">🏆 Conquistas</button>
-      <button class="tab" data-tab="stats">📊 Stats</button>
-      <button class="tab" data-tab="diary">📖 Diário</button>
-    </div>
-    <div class="panel" id="panel-shop"></div>
-    <div class="panel hidden" id="panel-ach"></div>
-    <div class="panel hidden" id="panel-stats"></div>
-    <div class="panel hidden" id="panel-diary"></div>
-    <div class="row">
-      <label>Nome: <input id="nameInput" value="Nox"></label>
-      <label>Personalidade:
-        <select id="persona"><option>Curioso</option><option>Bravo</option><option>Tímido</option><option>Brincalhão</option></select>
-      </label>
-      <button onclick="resetAll()">↺ Reset</button>
-    </div>
-  </aside>
-</main>
-<script src="script.js"></script>
-</body>
-</html>
+<div id="tab-shop" class="tabpane"><h3>Loja — acessórios NÃO fazem parte do Nox padrão</h3><p class="note">Compre, depois equipe no Inventário. Sem equipar, o Nox fica exatamente como nasceu.</p><div id="shopList" class="grid"></div></div>
+<div id="tab-inventory" class="tabpane"><h3>Inventário</h3><p class="note">Só aparece aqui depois de comprar. Equipar / tirar não muda o desenho base do Nox.</p><div id="invList" class="grid"></div><button id="unequipAll" type="button">Tirar todos os acessórios</button></div>
+<div id="tab-achievements" class="tabpane"><h3>Conquistas</h3><ul id="achList"></ul></div>
+<div id="tab-diary" class="tabpane"><h3>Diário</h3><textarea id="diaryText" placeholder="Escreva sobre o dia do Nox..."></textarea><button id="saveDiary" type="button">💾 Salvar no diário</button><ul id="diaryList"></ul></div>
+<div id="tab-game" class="tabpane"><h3>Minigame — Pegue as estrelas</h3><p>Clique nas estrelas que aparecem. Cada estrela = +5 moedas e +5 XP.</p><button id="startGame" type="button">▶️ Começar</button><p>Placar: <b id="gameScore">0</b> • Tempo: <b id="gameTime">15</b>s</p><div id="gameArea" class="game-area"></div></div>
+</section></main>
+<footer><button id="resetBtn" type="button">🔄 Recomeçar (apaga save)</button><span>Funciona offline • Save automático no navegador</span></footer>
+<script src="script.js"></script></body></html>
