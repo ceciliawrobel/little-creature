@@ -11,7 +11,6 @@
   <div class="logo">😈 <b>Little Creature</b> <span>— Nox</span></div>
   <div class="top-right"><span id="clock">--:--</span><span id="period">Noite</span><span class="souls">💀 <b id="souls">0</b> Almas</span></div>
 </header>
-
 <main>
   <section class="left">
     <div class="stage" id="stage">
@@ -19,18 +18,34 @@
       <div id="weatherFx"></div>
       <div class="boo" id="boo">👻</div>
       <div id="pet" title="Clique para carinho">
-        <div class="nox" id="nox">
-          <div class="horns">😈</div>
-          <div class="head">
-            <div class="star">⭐</div>
-            <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
-            <div class="mouth"></div>
-            <div class="hat hidden-item" id="hatEl">🎩</div>
-            <div class="crown hidden-item" id="crownEl">👑</div>
-            <div class="glasses hidden-item" id="glassesEl">🕶️</div>
-          </div>
-          <div class="body"><div class="wing l">🦇</div><div class="wing r">🦇</div><div class="tail">〰️</div></div>
-        </div>
+        <div class="nox" id="nox"><svg viewBox="0 0 200 220" width="100%" height="100%" aria-label="Nox">
+  <!-- cauda -->
+  <path d="M140 170 Q175 170 178 145 Q180 130 168 138" fill="none" stroke="#111" stroke-width="10" stroke-linecap="round"/>
+  <path d="M168 138 l12 -6 l-2 14 z" fill="#7a2436"/>
+  <!-- asas -->
+  <path d="M28 110 Q5 95 12 120 Q18 138 38 130 Z" fill="#1a0a12" stroke="#000" stroke-width="2"/>
+  <path d="M172 110 Q195 95 188 120 Q182 138 162 130 Z" fill="#1a0a12" stroke="#000" stroke-width="2"/>
+  <!-- corpo pequeno -->
+  <path d="M70 165 Q100 155 130 165 Q138 195 100 198 Q62 195 70 165 Z" fill="#111" stroke="#000" stroke-width="2"/>
+  <!-- chifres -->
+  <path d="M58 42 Q48 12 62 8 Q60 28 72 38 Z" fill="#111" stroke="#000" stroke-width="1.5"/>
+  <path d="M142 42 Q152 12 138 8 Q140 28 128 38 Z" fill="#111" stroke="#000" stroke-width="1.5"/>
+  <!-- cabeça grande -->
+  <ellipse cx="100" cy="95" rx="68" ry="62" fill="#111" stroke="#000" stroke-width="2.5"/>
+  <!-- textura espetada da cabeça -->
+  <path d="M35 95 l-8 4 8 4 M165 95 l8 4 -8 4 M40 60 l-6 6 6 4 M160 60 l6 6 -6 4" stroke="#000" stroke-width="2" fill="none"/>
+  <!-- estrela na testa -->
+  <path d="M100 38 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5 Z" fill="#ffd700" stroke="#b89600" stroke-width="1"/>
+  <!-- olhos vermelhos gigantes -->
+  <ellipse cx="72" cy="100" rx="17" ry="24" fill="#ff1a1a"/>
+  <ellipse cx="128" cy="100" rx="17" ry="24" fill="#ff1a1a"/>
+  <ellipse cx="72" cy="100" rx="17" ry="24" fill="url(#eyeGlow)" opacity="0.35"/>
+  <circle cx="77" cy="92" r="5" fill="#fff"/>
+  <circle cx="133" cy="92" r="5" fill="#fff"/>
+  <defs><radialGradient id="eyeGlow"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="100%" stop-color="#ff1a1a" stop-opacity="0"/></radialGradient></defs>
+  <!-- boca -->
+  <path d="M88 138 Q100 145 112 138" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+</svg><div class="hat hidden-item" id="hatEl">🎩</div><div class="crown hidden-item" id="crownEl">👑</div><div class="glasses hidden-item" id="glassesEl">🕶️</div></div>
         <div class="shadow"></div>
       </div>
       <div id="msg">Oi! Eu sou o Nox ✨</div>
@@ -47,14 +62,12 @@
         <button id="dayNightBtn">🌙 Dia / Noite</button>
       </div>
     </div>
-
     <div class="status-line">
       <span>Fome <b id="hungerTxt">80</b><i class="bar"><em id="hungerBar"></em></i></span>
       <span>Energia <b id="energyTxt">80</b><i class="bar"><em id="energyBar"></em></i></span>
       <span>Felicidade <b id="happyTxt">80</b><i class="bar"><em id="happyBar"></em></i></span>
       <span>XP <b id="xpTxt">0</b> • Nvl <b id="lvlTxt">1</b></span>
     </div>
-
     <div class="actions">
       <button onclick="act('feed')">🍖 Alimentar</button>
       <button onclick="act('play')">🎮 Brincar</button>
@@ -68,7 +81,6 @@
     </div>
     <div class="mini"><span id="gameInfo">Minigame: mova o mouse / setas para pegar as almas 💀</span><span id="combo"></span></div>
   </section>
-
   <aside class="right">
     <div class="tabs">
       <button class="tab active" data-tab="shop">🛒 Loja</button>
