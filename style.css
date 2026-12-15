@@ -1,34 +1,24 @@
-/* Little Creature — revisado: compacto, gótico, sem rolagem longa */
 *{box-sizing:border-box}body{margin:0;background:#0a0508;color:#fff;font-family:system-ui,sans-serif;font-size:13px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#170a10;border-bottom:1px solid #3a1020}
 .top-right{display:flex;gap:10px;align-items:center}.souls{background:#2a0f1a;padding:4px 10px;border-radius:99px}
 main{display:grid;grid-template-columns:1.25fr .75fr;gap:8px;padding:8px;max-width:1080px;margin:auto}
-.stage{position:relative;height:235px;border-radius:14px;overflow:hidden;background:linear-gradient(#2a0f1a,#12060c);border:1px solid #3a1020}
+.stage{position:relative;height:260px;border-radius:14px;overflow:hidden;background:linear-gradient(#2a0f1a,#12060c);border:1px solid #3a1020}
 .stage[data-sc="castelo"]{background:linear-gradient(#1a0f2a,#0a0508)}.stage[data-sc="floresta"]{background:linear-gradient(#0a1a12,#050a06)}
 .stage[data-sc="cemiterio"]{background:linear-gradient(#101018,#050508)}.stage[data-sc="biblioteca"]{background:linear-gradient(#2a1a0a,#120a04)}
 .stage[data-sc="praia"]{background:linear-gradient(#0a1a2a,#050a12)}
-.moon{position:absolute;right:14px;top:10px;font-size:26px}.stars{position:absolute;inset:0;opacity:.65;background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 1px),radial-gradient(circle at 70% 10%,#fff 1px,transparent 1px),radial-gradient(circle at 50% 30%,#fff 1px,transparent 1px)}
+.moon{position:absolute;right:14px;top:10px;font-size:26px}.stars{position:absolute;inset:0;opacity:.6;background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 1px),radial-gradient(circle at 70% 10%,#fff 1px,transparent 1px)}
 .fog{position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(transparent,rgba(255,255,255,.12));pointer-events:none}
-#pet{position:absolute;left:40%;bottom:16px;width:150px;text-align:center;cursor:pointer;transition:left .3s ease, bottom .3s ease}
-.nox{animation:bob 1.6s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
-.nox{width:150px;height:165px;margin:auto;position:relative}.nox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
-
-
-
-
-.shadow{width:80px;height:10px;background:rgba(0,0,0,.55);border-radius:50%;margin:4px auto}
-#msg{position:absolute;left:50%;bottom:198px;transform:translateX(-50%);background:#1a0a0f;padding:6px 12px;border-radius:99px;border:1px solid #5a1a2a;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
-.scenario-bar,.weather-bar{display:flex;gap:4px;flex-wrap:wrap;position:absolute;left:6px;right:6px}.scenario-bar{bottom:26px}.weather-bar{bottom:4px}
-button{background:#241016;color:#fff;border:1px solid #5a1a2a;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:12px}button:hover{background:#3a1020}button.active{background:#7a2436}button:disabled{opacity:.5;cursor:not-allowed}
+#pet{position:absolute;left:42%;bottom:18px;width:160px;text-align:center;cursor:pointer;transition:left .3s ease, bottom .3s ease;z-index:5}
+.nox-img-wrap{width:160px;height:170px;overflow:hidden;border-radius:16px;background:transparent;animation:bob 1.6s ease-in-out infinite}
+.nox-img-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 12%;transform:scale(1.35);filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.shadow{width:90px;height:10px;background:rgba(0,0,0,.55);border-radius:50%;margin:4px auto}
+#msg{position:absolute;left:50%;bottom:215px;transform:translateX(-50%);background:#1a0a0f;padding:6px 12px;border-radius:99px;border:1px solid #5a1a2a;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;z-index:10}
+.scenario-bar,.weather-bar{display:flex;gap:4px;flex-wrap:wrap;position:absolute;left:6px;right:6px;z-index:10}.scenario-bar{bottom:26px}.weather-bar{bottom:4px}
+button{background:#241016;color:#fff;border:1px solid #5a1a2a;padding:7px 9px;border-radius:99px;cursor:pointer;font-size:12px}button:hover{background:#3a1020}button.active{background:#7a2436}button:disabled{opacity:.5}
 .status-line{display:flex;gap:10px;background:#170a10;padding:8px;border-radius:10px;margin-top:6px;flex-wrap:wrap}.status-line span{flex:1;min-width:90px}.bar{display:block;height:6px;background:#222;border-radius:99px;overflow:hidden;margin-top:2px}.bar em{display:block;height:100%;background:#a83232;width:80%}
 .actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.mini{display:flex;justify-content:space-between;color:#ccc;font-size:12px;margin-top:4px;gap:8px}
 .right{background:#170a10;border:1px solid #3a1020;border-radius:12px;padding:8px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.panel{height:180px;overflow:auto;margin-top:6px;background:#0f0509;padding:8px;border-radius:10px}.hidden{display:none}
 .shop-item{display:flex;justify-content:space-between;align-items:center;padding:6px;border-bottom:1px solid #222;gap:8px}.row{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}input,select{background:#0f0509;color:#fff;border:1px solid #3a1020;padding:6px;border-radius:8px}
-.boo{position:absolute;left:16px;bottom:38px;font-size:28px;animation:bob 2s infinite}
-@media(max-width:760px){main{grid-template-columns:1fr}.stage{height:225px}}
-
-.hidden-item{display:none}.crown{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:20px}.glasses{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:22px}.hat{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:22px}
-
-/* Nox SVG — piscada via CSS no grupo dos olhos */
-.nox svg{animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.boo{position:absolute;left:16px;bottom:38px;font-size:28px;animation:bob 2s infinite;z-index:4}
+@media(max-width:760px){main{grid-template-columns:1fr}.stage{height:250px}}
